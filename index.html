@@ -6,18 +6,8 @@
   <title>360° Interactive Viewer</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"/>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #000;
-    }
-    #panorama {
-      width: 100vw;
-      height: 100vh;
-    }
+    html, body { margin: 0; background: #000; }
+    #panorama { width: 100vw; height: 100vh; }
   </style>
 </head>
 <body>
@@ -26,10 +16,8 @@
   <script>
     pannellum.viewer('panorama', {
       "type": "equirectangular",
-      "panorama": "panorama.jpg",
-      "autoLoad": true,
-      "showZoomCtrl": true,
-      "showFullscreenCtrl": true
+      "panorama": "./panorama.jpg",
+      "autoLoad": true
     });
   </script>
 </body>
