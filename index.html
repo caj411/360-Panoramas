@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>360° Panoramas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"/>
+  <style>
+    body { margin: 0; background: #000; font-family: sans-serif; }
+    #controls {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      background: rgba(0,0,0,0.7);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+    #controls select {
+      padding: 6px 10px;
+      font-size: 16px;
+      border-radius: 4px;
+      border: none;
+    }
+    #panorama { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <select id="panoSelect">
+      <option value="panorama.jpg">Panorama 1</option>
+      <option value="panorama2.jpg">Panorama 2</option>
+      <option value="panorama3.jpg">Panorama 3</option>
+      <!-- Add more options as needed -->
+    </select>
+  </div>
+
+  <div id="panorama"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
+  <script>
+    const baseUrl = "https://caj411.github.io/360-Panoramas/";
+    let viewer;
+
+    function loadPanorama(filename) {
+      if (viewer) {
+        viewer.destroy();
+      }
+      viewer = pannellum.viewer('panorama', {
+        "type": "equirectangular",
+        "panorama": baseUrl + filename,
+        "autoLoad": true,
+        "showZoomCtrl": true,
+        "showFullscreenCtrl": true
+      });
+    }
+
+    // Load the first one on page load
+    loadPanorama("panorama.jpg");
+
+    // Switch when dropdown changes
+    document.getElementById('panoSelect').addEventListener('change', function() {
+      loadPanorama(this.value);
+    });
+  </script>
+</body>
+</html>
